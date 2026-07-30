@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Composition Tool</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>Art Composition Tool</h1>
+            <p>Design your composition and let AI (Heuristic) grade it.</p>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Left Sidebar: Actions -->
+        <aside class="sidebar sidebar-left">
+            <div class="panel action-panel">
+                <h2 class="panel-title">Execute</h2>
+                <button id="btn-analyze" class="btn btn-primary">Analyze</button>
+                <!-- <button id="btn-optimize" class="btn btn-secondary">Suggest</button> -->
+                <button id="btn-export-pdf" class="btn btn-tertiary">Export to PDF</button>
+                <button id="btn-reset" class="btn btn-ghost">Reset Canvas</button>
+            </div>
+        </aside>
+
+        <!-- Right Side Wrapper -->
+        <div class="main-content-wrapper">
+            <!-- Tools Sidebar -->
+            <aside class="sidebar sidebar-tools">
+                <!-- Score Panel (Hidden until analyzed) -->
+                <div id="score-panel" class="panel score-panel hidden">
+                    <span class="panel-title">Score</span>
+                    <div class="score-display">
+                        <span id="score-value">0</span><span class="score-max">/10</span>
+                    </div>
+                </div>
+
+                <!-- 1. Colors -->
+                <div class="panel">
+                    <h2 class="panel-title">Color</h2>
+                    <div class="control-group">
+                        <label>
+                            Shape Color
+                            <input type="color" id="shape-color" value="#2563eb">
+                        </label>
+                        <label>
+                            Background
+                            <input type="color" id="bg-color" value="#ffffff">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 2. Shapes -->
+                <div class="panel">
+                    <h2 class="panel-title">Shape</h2>
+                    <div class="shape-grid">
+                        <button class="btn-tool" data-shape="square">Square</button>
+                        <button class="btn-tool" data-shape="circle">Circle</button>
+                        <button class="btn-tool" data-shape="line">Line / Curve</button>
+                        <button class="btn-tool" data-shape="star">Star</button>
+                        <button class="btn-tool" data-shape="triangle">Triangle</button>
+                        <button class="btn-tool" data-shape="trapezoid">Trapezoid</button>
+                    </div>
+                </div>
+
+                <!-- 3. Aspect Ratio & Grid -->
+                <div class="panel">
+                    <h2 class="panel-title">Ratio</h2>
+                    <div class="ratio-grid">
+                        <button class="btn-tool btn-ratio active" data-ratio="1:1" title="Square">1:1</button>
+                        <button class="btn-tool btn-ratio" data-ratio="4:5" title="Traditional">4:5</button>
+                        <button class="btn-tool btn-ratio" data-ratio="3:4" title="Digital">3:4</button>
+                        <button class="btn-tool btn-ratio" data-ratio="2:3" title="Photo">2:3</button>
+                    </div>
+
+                    <div class="grid-controls">
+                        <label>
+                            <div class="flex-between"><span>Grid Hue</span></div>
+                            <input type="range" id="grid-hue" min="0" max="360" value="45" class="slider-hue">
+                        </label>
+                        <label>
+                            <div class="flex-between"><span>Grid Opacity</span> <span id="grid-opacity-val">80%</span></div>
+                            <input type="range" id="grid-opacity" min="0.1" max="1" step="0.05" value="0.8">
+                        </label>
+                    </div>
+
+                    <div id="orientation-controls" class="orientation-controls hidden">
+                        <button id="btn-orientation" class="btn-tool w-full">Landscape</button>
+                    </div>
+
+                    <div id="spiral-controls" class="spiral-controls hidden">
+                        <button id="btn-rotate-spiral" class="btn-tool btn-spiral">Rotate Spiral</button>
+                        <button id="btn-flip-spiral" class="btn-tool btn-spiral">Flip H</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Canvas Area -->
+            <main class="main-canvas-area">
+                <div id="history-feed" class="history-feed"></div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="composition-canvas" width="800" height="800"></canvas>
+                    
+                    <!-- Context Menu -->
+                    <div id="context-menu" class="context-menu hidden">
+                        <button id="ctx-forward">Forward</button>
+                        <button id="ctx-back">Back</button>
+                        <button id="ctx-delete" class="text-danger">Delete</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Application Logic -->
+    <script src="canvas-board.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
