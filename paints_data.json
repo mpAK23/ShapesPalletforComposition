@@ -1,0 +1,298 @@
+[
+  {
+    "name": "Lemon Yellow Nickel Titanate",
+    "rgb": [253, 240, 107],
+    "pigment": "PY53",
+    "opacity": "opaque",
+    "hex": "#FDF06B",
+    "lab": { "L": 93.57, "a": -11.62, "b": 64.42 }
+  },
+  {
+    "name": "Bismuth Yellow",
+    "rgb": [255, 226, 0],
+    "pigment": "PY184",
+    "opacity": "opaque",
+    "hex": "#FFE200",
+    "lab": { "L": 89.7, "a": -7.45, "b": 89.1 }
+  },
+  {
+    "name": "Cadmium Yellow Pale",
+    "rgb": [255, 228, 48],
+    "pigment": "PY35",
+    "opacity": "opaque",
+    "hex": "#FFE430",
+    "lab": { "L": 90.3, "a": -7.71, "b": 82.36 }
+  },
+  {
+    "name": "Yellow",
+    "rgb": [255, 218, 0],
+    "pigment": "PY154",
+    "opacity": "semi-transparent",
+    "hex": "#FFDA00",
+    "lab": { "L": 87.68, "a": -3.44, "b": 87.66 }
+  },
+  {
+    "name": "Cadmium Yellow",
+    "rgb": [255, 196, 0],
+    "pigment": "PY35",
+    "opacity": "opaque",
+    "hex": "#FFC400",
+    "lab": { "L": 82.24, "a": 7.8, "b": 83.86 }
+  },
+  {
+    "name": "New Gamboge",
+    "rgb": [255, 169, 0],
+    "pigment": "PY150/PR209",
+    "opacity": "semi-transparent",
+    "hex": "#FFA900",
+    "lab": { "L": 75.85, "a": 21.85, "b": 79.55 }
+  },
+  {
+    "name": "Yellow Ochre",
+    "rgb": [201, 153, 70],
+    "pigment": "PY43",
+    "opacity": "semi-opaque",
+    "hex": "#C99946",
+    "lab": { "L": 66.25, "a": 9.2, "b": 49.38 }
+  },
+  {
+    "name": "Raw Sienna",
+    "rgb": [188, 127, 49],
+    "pigment": "PBr7",
+    "opacity": "semi-transparent",
+    "hex": "#BC7F31",
+    "lab": { "L": 58.13, "a": 16.65, "b": 49.96 }
+  },
+  {
+    "name": "Cadmium Orange",
+    "rgb": [255, 122, 0],
+    "pigment": "PO20",
+    "opacity": "opaque",
+    "hex": "#FF7A00",
+    "lab": { "L": 65.89, "a": 45.75, "b": 73.33 }
+  },
+  {
+    "name": "Orange",
+    "rgb": [247, 98, 15],
+    "pigment": "PO62",
+    "opacity": "semi-opaque",
+    "hex": "#F7620F",
+    "lab": { "L": 60.38, "a": 54.06, "b": 66.87 }
+  },
+  {
+    "name": "Cadmium Red",
+    "rgb": [227, 38, 54],
+    "pigment": "PR108",
+    "opacity": "opaque",
+    "hex": "#E32636",
+    "lab": { "L": 49.48, "a": 69.32, "b": 40.24 }
+  },
+  {
+    "name": "Red",
+    "rgb": [222, 33, 41],
+    "pigment": "PR254",
+    "opacity": "semi-opaque",
+    "hex": "#DE2129",
+    "lab": { "L": 47.98, "a": 68.64, "b": 45.53 }
+  },
+  {
+    "name": "Alizarin Crimson",
+    "rgb": [178, 34, 52],
+    "pigment": "PR83",
+    "opacity": "transparent",
+    "hex": "#B22234",
+    "lab": { "L": 39.34, "a": 56.62, "b": 27.23 }
+  },
+  {
+    "name": "Permanent Rose",
+    "rgb": [228, 62, 108],
+    "pigment": "PV19",
+    "opacity": "transparent",
+    "hex": "#E43E6C",
+    "lab": { "L": 52.98, "a": 65.87, "b": 12.68 }
+  },
+  {
+    "name": "Quinacridone Magenta",
+    "rgb": [183, 33, 85],
+    "pigment": "PR122",
+    "opacity": "transparent",
+    "hex": "#B72155",
+    "lab": { "L": 40.92, "a": 60.32, "b": 8.72 }
+  },
+  {
+    "name": "Ultramarine (Green Shade)",
+    "rgb": [29, 67, 154],
+    "pigment": "PB29",
+    "opacity": "transparent",
+    "hex": "#1D439A",
+    "lab": { "L": 30.9, "a": 20.08, "b": -51.28 }
+  },
+  {
+    "name": "French Ultramarine",
+    "rgb": [33, 56, 143],
+    "pigment": "PB29",
+    "opacity": "transparent",
+    "hex": "#21388F",
+    "lab": { "L": 27.11, "a": 23.73, "b": -50.7 }
+  },
+  {
+    "name": "Cobalt Blue",
+    "rgb": [40, 93, 172],
+    "pigment": "PB28",
+    "opacity": "semi-opaque",
+    "hex": "#285DAC",
+    "lab": { "L": 40.01, "a": 11.02, "b": -47.32 }
+  },
+  {
+    "name": "Cerulean Blue",
+    "rgb": [42, 128, 178],
+    "pigment": "PB35",
+    "opacity": "opaque",
+    "hex": "#2A80B2",
+    "lab": { "L": 50.85, "a": -8.08, "b": -33.63 }
+  },
+  {
+    "name": "Blue (Green Shade)",
+    "rgb": [0, 113, 176],
+    "pigment": "PB15:3",
+    "opacity": "transparent",
+    "hex": "#0071B0",
+    "lab": { "L": 45.56, "a": -2.92, "b": -40.86 }
+  },
+  {
+    "name": "Blue (Red Shade)",
+    "rgb": [19, 78, 156],
+    "pigment": "PB15:1",
+    "opacity": "transparent",
+    "hex": "#134E9C",
+    "lab": { "L": 33.95, "a": 12.5, "b": -47.55 }
+  },
+  {
+    "name": "Prussian Blue",
+    "rgb": [0, 49, 83],
+    "pigment": "PB27",
+    "opacity": "transparent",
+    "hex": "#003153",
+    "lab": { "L": 19.31, "a": -0.42, "b": -24.88 }
+  },
+  {
+    "name": "Indigo",
+    "rgb": [29, 44, 71],
+    "pigment": "PB15/PBk6/PV19",
+    "opacity": "opaque",
+    "hex": "#1D2C47",
+    "lab": { "L": 18.0, "a": 3.03, "b": -18.79 }
+  },
+  {
+    "name": "Viridian",
+    "rgb": [0, 133, 98],
+    "pigment": "PG18",
+    "opacity": "transparent",
+    "hex": "#008562",
+    "lab": { "L": 49.08, "a": -39.9, "b": 10.3 }
+  },
+  {
+    "name": "Green (Blue Shade)",
+    "rgb": [0, 158, 130],
+    "pigment": "PG7",
+    "opacity": "transparent",
+    "hex": "#009E82",
+    "lab": { "L": 58.1, "a": -41.85, "b": 4.82 }
+  },
+  {
+    "name": "Green (Yellow Shade)",
+    "rgb": [0, 160, 91],
+    "pigment": "PG36",
+    "opacity": "transparent",
+    "hex": "#00A05B",
+    "lab": { "L": 57.94, "a": -51.79, "b": 26.22 }
+  },
+  {
+    "name": "Sap Green",
+    "rgb": [92, 130, 48],
+    "pigment": "PG36/PY110",
+    "opacity": "transparent",
+    "hex": "#5C8230",
+    "lab": { "L": 50.04, "a": -27.51, "b": 39.15 }
+  },
+  {
+    "name": "Olive Green",
+    "rgb": [101, 108, 41],
+    "pigment": "PY150/PG7/PR101",
+    "opacity": "semi-transparent",
+    "hex": "#656C29",
+    "lab": { "L": 43.73, "a": -12.84, "b": 35.7 }
+  },
+  {
+    "name": "Burnt Sienna",
+    "rgb": [140, 68, 38],
+    "pigment": "PR101",
+    "opacity": "transparent",
+    "hex": "#8C4426",
+    "lab": { "L": 37.57, "a": 28.23, "b": 31.71 }
+  },
+  {
+    "name": "Burnt Umber",
+    "rgb": [87, 59, 43],
+    "pigment": "PBr7",
+    "opacity": "semi-transparent",
+    "hex": "#573B2B",
+    "lab": { "L": 27.65, "a": 10.16, "b": 14.85 }
+  },
+  {
+    "name": "Raw Umber",
+    "rgb": [114, 91, 62],
+    "pigment": "PBr7",
+    "opacity": "semi-transparent",
+    "hex": "#725B3E",
+    "lab": { "L": 40.26, "a": 5.16, "b": 20.26 }
+  },
+  {
+    "name": "Sepia",
+    "rgb": [57, 45, 38],
+    "pigment": "PBk9/PR101",
+    "opacity": "semi-opaque",
+    "hex": "#392D26",
+    "lab": { "L": 19.58, "a": 4.21, "b": 6.6 }
+  },
+  {
+    "name": "Payne's Gray",
+    "rgb": [64, 74, 84],
+    "pigment": "PB15/PBk6/PV19",
+    "opacity": "semi-opaque",
+    "hex": "#404A54",
+    "lab": { "L": 30.94, "a": -1.47, "b": -7.27 }
+  },
+  {
+    "name": "Ivory Black",
+    "rgb": [35, 31, 32],
+    "pigment": "PBk9",
+    "opacity": "opaque",
+    "hex": "#231F20",
+    "lab": { "L": 12.23, "a": 2.14, "b": 0.01 }
+  },
+  {
+    "name": "Lamp Black",
+    "rgb": [29, 31, 33],
+    "pigment": "PBk6",
+    "opacity": "opaque",
+    "hex": "#1D1F21",
+    "lab": { "L": 11.63, "a": -0.4, "b": -1.68 }
+  },
+  {
+    "name": "Chinese White",
+    "rgb": [245, 245, 245],
+    "pigment": "PW4",
+    "opacity": "semi-opaque",
+    "hex": "#F5F5F5",
+    "lab": { "L": 96.54, "a": -0.0, "b": 0.0 }
+  },
+  {
+    "name": "Titanium White",
+    "rgb": [255, 255, 255],
+    "pigment": "PW6",
+    "opacity": "opaque",
+    "hex": "#FFFFFF",
+    "lab": { "L": 100.0, "a": -0.0, "b": 0.0 }
+  }
+]

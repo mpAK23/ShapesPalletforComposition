@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnReset = document.getElementById('btn-reset');
 
     const shapeColorInput = document.getElementById('shape-color');
+    const shapeColorSwatch = document.getElementById('shape-color-swatch');
+    const cpSvBox = document.getElementById('cp-sv-box');
+    const cpSvCursor = document.getElementById('cp-sv-cursor');
+    const cpHueSlider = document.getElementById('cp-hue-slider');
+    const cpR = document.getElementById('cp-r');
+    const cpG = document.getElementById('cp-g');
+    const cpB = document.getElementById('cp-b');
+    const watercolorSelect = document.getElementById('watercolor-select');
+    const watercolorMeta = document.getElementById('watercolor-meta');
+    const shapeTransparencyInput = document.getElementById('shape-transparency');
+    const shapeTransparencyVal = document.getElementById('shape-transparency-val');
+
     const bgColorInput = document.getElementById('bg-color');
     const gridHueInput = document.getElementById('grid-hue');
     const gridOpacityInput = document.getElementById('grid-opacity');
@@ -38,6 +50,229 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // -- Event Listeners --
 
+    // -- Custom Color Picker, Transparency & Watercolors --
+    let watercolorPaints = [];
+    let currentTransparency = 0; // 0 = opaque, 100 = fully transparent
+    let currentHsv = { h: 221, s: 0.8425, v: 0.9216 }; // #2563eb
+
+    function clamp(num, min, max) {
+        return Math.min(max, Math.max(min, num));
+    }
+
+    function rgbToHex(r, g, b) {
+        return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+    }
+
+    function hexToRgb(hex) {
+        if (typeof hex !== 'string') return null;
+        const clean = hex.trim().replace(/^#/, '');
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+        return {
+            r: parseInt(clean.slice(0, 2), 16),
+            g: parseInt(clean.slice(2, 4), 16),
+            b: parseInt(clean.slice(4, 6), 16)
+        };
+    }
+
+    function rgbToHsv(r, g, b) {
+        const rn = r / 255;
+        const gn = g / 255;
+        const bn = b / 255;
+        const max = Math.max(rn, gn, bn);
+        const min = Math.min(rn, gn, bn);
+        const d = max - min;
+        let h = 0;
+        const s = max === 0 ? 0 : d / max;
+        const v = max;
+
+        if (d !== 0) {
+            if (max === rn) h = ((gn - bn) / d) % 6;
+            else if (max === gn) h = (bn - rn) / d + 2;
+            else h = (rn - gn) / d + 4;
+            h *= 60;
+            if (h < 0) h += 360;
+        }
+        return { h, s, v };
+    }
+
+    function hsvToRgb(h, s, v) {
+        const c = v * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = v - c;
+        let r1 = 0, g1 = 0, b1 = 0;
+        if (h < 60) { r1 = c; g1 = x; }
+        else if (h < 120) { r1 = x; g1 = c; }
+        else if (h < 180) { g1 = c; b1 = x; }
+        else if (h < 240) { g1 = x; b1 = c; }
+        else if (h < 300) { r1 = x; b1 = c; }
+        else { r1 = c; b1 = x; }
+        return {
+            r: Math.round((r1 + m) * 255),
+            g: Math.round((g1 + m) * 255),
+            b: Math.round((b1 + m) * 255)
+        };
+    }
+
+    function getCurrentOpacity() {
+        return Number((1 - currentTransparency / 100).toFixed(2));
+    }
+
+    function syncWatercolorSelection(hex) {
+        const normalized = hex.toLowerCase();
+        const matchIdx = watercolorPaints.findIndex(p => (p.hex || '').toLowerCase() === normalized);
+        if (matchIdx !== -1) {
+            const paint = watercolorPaints[matchIdx];
+            watercolorSelect.value = String(matchIdx);
+            watercolorMeta.textContent = `${paint.pigment} · ${paint.opacity}`;
+            watercolorMeta.classList.remove('hidden');
+        } else {
+            watercolorSelect.value = '';
+            watercolorMeta.textContent = '';
+            watercolorMeta.classList.add('hidden');
+        }
+    }
+
+    function syncColorUI({ updateCanvas = true, skipRgbInputs = false, skipWatercolorMatch = false } = {}) {
+        const { r, g, b } = hsvToRgb(currentHsv.h, currentHsv.s, currentHsv.v);
+        const hex = rgbToHex(r, g, b);
+        const opacity = getCurrentOpacity();
+
+        shapeColorInput.value = hex;
+        shapeColorSwatch.style.backgroundColor = hex;
+        shapeColorSwatch.style.opacity = opacity;
+
+        cpSvBox.style.backgroundColor = `hsl(${Math.round(currentHsv.h)}, 100%, 50%)`;
+        cpSvCursor.style.left = `${(currentHsv.s * 100).toFixed(2)}%`;
+        cpSvCursor.style.top = `${((1 - currentHsv.v) * 100).toFixed(2)}%`;
+        cpHueSlider.value = Math.round(currentHsv.h);
+
+        if (!skipRgbInputs) {
+            cpR.value = r;
+            cpG.value = g;
+            cpB.value = b;
+        }
+
+        if (!skipWatercolorMatch) {
+            syncWatercolorSelection(hex);
+        }
+
+        if (updateCanvas) {
+            board.updateSelectedShapeStyle({ color: hex, opacity });
+        }
+    }
+
+    function populateWatercolorDropdown(paints) {
+        watercolorPaints = Array.isArray(paints) ? paints : [];
+        watercolorSelect.innerHTML = '<option value="">-- Select Watercolor --</option>';
+        watercolorPaints.forEach((paint, idx) => {
+            const option = document.createElement('option');
+            option.value = String(idx);
+            option.textContent = `${paint.name} (${paint.pigment})`;
+            watercolorSelect.appendChild(option);
+        });
+        syncWatercolorSelection(shapeColorInput.value);
+    }
+
+    async function loadWatercolors() {
+        try {
+            const response = await fetch('paints_data.json');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            populateWatercolorDropdown(data);
+        } catch (_err) {
+            populateWatercolorDropdown(window.WATERCOLOR_PAINTS || []);
+        }
+    }
+
+    function updateSvFromPointer(e) {
+        const rect = cpSvBox.getBoundingClientRect();
+        const s = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+        const v = clamp(1 - (e.clientY - rect.top) / rect.height, 0, 1);
+        currentHsv.s = s;
+        currentHsv.v = v;
+        syncColorUI();
+    }
+
+    let isDraggingSv = false;
+    cpSvBox.addEventListener('pointerdown', (e) => {
+        isDraggingSv = true;
+        cpSvBox.setPointerCapture(e.pointerId);
+        updateSvFromPointer(e);
+    });
+    cpSvBox.addEventListener('pointermove', (e) => {
+        if (!isDraggingSv) return;
+        updateSvFromPointer(e);
+    });
+    cpSvBox.addEventListener('pointerup', (e) => {
+        isDraggingSv = false;
+        if (cpSvBox.hasPointerCapture(e.pointerId)) {
+            cpSvBox.releasePointerCapture(e.pointerId);
+        }
+    });
+
+    cpHueSlider.addEventListener('input', (e) => {
+        currentHsv.h = clamp(parseFloat(e.target.value) || 0, 0, 360);
+        syncColorUI();
+    });
+
+    [cpR, cpG, cpB].forEach(input => {
+        input.addEventListener('input', () => {
+            const r = clamp(parseInt(cpR.value, 10) || 0, 0, 255);
+            const g = clamp(parseInt(cpG.value, 10) || 0, 0, 255);
+            const b = clamp(parseInt(cpB.value, 10) || 0, 0, 255);
+            const prevH = currentHsv.h;
+            const hsv = rgbToHsv(r, g, b);
+            currentHsv = { h: hsv.s === 0 ? prevH : hsv.h, s: hsv.s, v: hsv.v };
+            syncColorUI({ skipRgbInputs: true });
+        });
+        input.addEventListener('blur', () => {
+            syncColorUI({ updateCanvas: false });
+        });
+    });
+
+    watercolorSelect.addEventListener('change', (e) => {
+        const idx = parseInt(e.target.value, 10);
+        if (Number.isNaN(idx) || !watercolorPaints[idx]) {
+            watercolorMeta.textContent = '';
+            watercolorMeta.classList.add('hidden');
+            return;
+        }
+        const paint = watercolorPaints[idx];
+        const rgb = Array.isArray(paint.rgb) && paint.rgb.length === 3
+            ? { r: paint.rgb[0], g: paint.rgb[1], b: paint.rgb[2] }
+            : hexToRgb(paint.hex);
+        if (!rgb) return;
+
+        const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+        currentHsv = { h: hsv.s === 0 ? currentHsv.h : hsv.h, s: hsv.s, v: hsv.v };
+        watercolorMeta.textContent = `${paint.pigment} · ${paint.opacity}`;
+        watercolorMeta.classList.remove('hidden');
+        syncColorUI({ skipWatercolorMatch: true });
+    });
+
+    shapeTransparencyInput.addEventListener('input', (e) => {
+        currentTransparency = clamp(parseInt(e.target.value, 10) || 0, 0, 100);
+        shapeTransparencyVal.textContent = `${currentTransparency}%`;
+        const opacity = getCurrentOpacity();
+        shapeColorSwatch.style.opacity = opacity;
+        board.updateSelectedShapeStyle({ opacity });
+    });
+
+    board.onShapeSelect(({ color, opacity }) => {
+        const rgb = hexToRgb(color);
+        if (rgb) {
+            const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+            currentHsv = { h: hsv.s === 0 ? currentHsv.h : hsv.h, s: hsv.s, v: hsv.v };
+        }
+        currentTransparency = clamp(Math.round((1 - opacity) * 100), 0, 100);
+        shapeTransparencyInput.value = currentTransparency;
+        shapeTransparencyVal.textContent = `${currentTransparency}%`;
+        syncColorUI({ updateCanvas: false });
+    });
+
+    syncColorUI({ updateCanvas: false });
+    loadWatercolors();
+
     // Shape Colors
     bgColorInput.addEventListener('input', (e) => board.setBackgroundColor(e.target.value));
     
@@ -54,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add Shapes
     shapeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            board.addShape(btn.dataset.shape, shapeColorInput.value);
+            board.addShape(btn.dataset.shape, shapeColorInput.value, getCurrentOpacity());
         });
     });
 
@@ -197,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 improvements.push("Try adding contrasting shapes to create balance or tension.");
                 improvements.push("Move the shape off the exact center to align with a rule-of-thirds intersection.");
             } else {
-                const { w, h } = board.getBoxDimensions();
+                const { w, h, type } = board.getBoxDimensions();
                 
                 // Calculate Spread
                 const lefts = shapeData.map(s => s.left);
@@ -214,9 +449,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const overallBalance = (balanceScoreX + balanceScoreY) / 2;
 
                 // Calculate Focal Distance
+                const isGolden = type === 'golden';
+                const p1 = isGolden ? 0.382 : 0.33;
+                const p2 = isGolden ? 0.618 : 0.66;
                 const intersections = [
-                    {x: w*0.33, y: h*0.33}, {x: w*0.66, y: h*0.33},
-                    {x: w*0.33, y: h*0.66}, {x: w*0.66, y: h*0.66}
+                    {x: w*p1, y: h*p1}, {x: w*p2, y: h*p1},
+                    {x: w*p1, y: h*p2}, {x: w*p2, y: h*p2}
                 ];
                 let focalHits = 0;
                 shapeData.forEach(shape => {

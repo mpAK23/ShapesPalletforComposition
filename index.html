@@ -20,7 +20,7 @@
     </header>
 
     <div class="app-container">
-        <!-- Left Sidebar: Actions -->
+        <!-- Left Sidebar: Actions & Ratio -->
         <aside class="sidebar sidebar-left">
             <div class="panel action-panel">
                 <h2 class="panel-title">Execute</h2>
@@ -28,6 +28,37 @@
                 <!-- <button id="btn-optimize" class="btn btn-secondary">Suggest</button> -->
                 <button id="btn-export-pdf" class="btn btn-tertiary">Export to PDF</button>
                 <button id="btn-reset" class="btn btn-ghost">Reset Canvas</button>
+            </div>
+
+            <!-- Aspect Ratio & Grid -->
+            <div class="panel">
+                <h2 class="panel-title">Ratio</h2>
+                <div class="ratio-grid">
+                    <button class="btn-tool btn-ratio active" data-ratio="1:1" title="Square">1:1</button>
+                    <button class="btn-tool btn-ratio" data-ratio="4:5" title="Traditional">4:5</button>
+                    <button class="btn-tool btn-ratio" data-ratio="3:4" title="Digital">3:4</button>
+                    <button class="btn-tool btn-ratio" data-ratio="2:3" title="Photo">2:3</button>
+                </div>
+
+                <div class="grid-controls">
+                    <label>
+                        <div class="flex-between"><span>Grid Hue</span></div>
+                        <input type="range" id="grid-hue" min="0" max="360" value="45" class="slider-hue">
+                    </label>
+                    <label>
+                        <div class="flex-between"><span>Grid Opacity</span> <span id="grid-opacity-val">80%</span></div>
+                        <input type="range" id="grid-opacity" min="0.1" max="1" step="0.05" value="0.8">
+                    </label>
+                </div>
+
+                <div id="orientation-controls" class="orientation-controls hidden">
+                    <button id="btn-orientation" class="btn-tool w-full">Landscape</button>
+                </div>
+
+                <div id="spiral-controls" class="spiral-controls hidden">
+                    <button id="btn-rotate-spiral" class="btn-tool btn-spiral">Rotate Spiral</button>
+                    <button id="btn-flip-spiral" class="btn-tool btn-spiral">Flip H</button>
+                </div>
             </div>
         </aside>
 
@@ -43,22 +74,7 @@
                     </div>
                 </div>
 
-                <!-- 1. Colors -->
-                <div class="panel">
-                    <h2 class="panel-title">Color</h2>
-                    <div class="control-group">
-                        <label>
-                            Shape Color
-                            <input type="color" id="shape-color" value="#2563eb">
-                        </label>
-                        <label>
-                            Background
-                            <input type="color" id="bg-color" value="#ffffff">
-                        </label>
-                    </div>
-                </div>
-
-                <!-- 2. Shapes -->
+                <!-- 1. Shapes -->
                 <div class="panel">
                     <h2 class="panel-title">Shape</h2>
                     <div class="shape-grid">
@@ -71,34 +87,65 @@
                     </div>
                 </div>
 
-                <!-- 3. Aspect Ratio & Grid -->
-                <div class="panel">
-                    <h2 class="panel-title">Ratio</h2>
-                    <div class="ratio-grid">
-                        <button class="btn-tool btn-ratio active" data-ratio="1:1" title="Square">1:1</button>
-                        <button class="btn-tool btn-ratio" data-ratio="4:5" title="Traditional">4:5</button>
-                        <button class="btn-tool btn-ratio" data-ratio="3:4" title="Digital">3:4</button>
-                        <button class="btn-tool btn-ratio" data-ratio="2:3" title="Photo">2:3</button>
-                    </div>
+                <!-- 2. Colors -->
+                <div class="panel color-panel">
+                    <h2 class="panel-title">Color</h2>
+                    <div class="control-group">
+                        <div class="color-swatch-label">
+                            <span>Shape Color</span>
+                            <div class="color-swatch-box" aria-label="Selected shape color preview">
+                                <span id="shape-color-swatch" class="color-swatch-fill" style="background-color: #2563eb; opacity: 1;"></span>
+                            </div>
+                            <input type="hidden" id="shape-color" value="#2563eb">
+                        </div>
 
-                    <div class="grid-controls">
-                        <label>
-                            <div class="flex-between"><span>Grid Hue</span></div>
-                            <input type="range" id="grid-hue" min="0" max="360" value="45" class="slider-hue">
+                        <div class="color-picker-inline">
+                            <div id="cp-sv-box" class="cp-sv-box" style="background-color: hsl(221, 100%, 50%);">
+                                <div class="cp-sv-white"></div>
+                                <div class="cp-sv-black"></div>
+                                <div id="cp-sv-cursor" class="cp-sv-cursor"></div>
+                            </div>
+
+                            <input type="range" id="cp-hue-slider" class="slider-hue cp-hue-slider" min="0" max="360" value="221" aria-label="Hue">
+
+                            <div class="cp-rgb-section">
+                                <div class="cp-rgb-grid">
+                                    <div class="cp-rgb-field">
+                                        <input type="number" id="cp-r" min="0" max="255" value="37" aria-label="Red">
+                                        <span>R</span>
+                                    </div>
+                                    <div class="cp-rgb-field">
+                                        <input type="number" id="cp-g" min="0" max="255" value="99" aria-label="Green">
+                                        <span>G</span>
+                                    </div>
+                                    <div class="cp-rgb-field">
+                                        <input type="number" id="cp-b" min="0" max="255" value="235" aria-label="Blue">
+                                        <span>B</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="transparency-control">
+                            <div class="flex-between">
+                                <span>Transparency</span>
+                                <span id="shape-transparency-val">0%</span>
+                            </div>
+                            <input type="range" id="shape-transparency" min="0" max="100" step="1" value="0">
                         </label>
-                        <label>
-                            <div class="flex-between"><span>Grid Opacity</span> <span id="grid-opacity-val">80%</span></div>
-                            <input type="range" id="grid-opacity" min="0.1" max="1" step="0.05" value="0.8">
+
+                        <div class="cp-watercolor-section">
+                            <label for="watercolor-select" class="cp-section-label">Watercolors</label>
+                            <select id="watercolor-select" class="cp-watercolor-select">
+                                <option value="">-- Select Watercolor --</option>
+                            </select>
+                            <div id="watercolor-meta" class="cp-watercolor-meta hidden"></div>
+                        </div>
+
+                        <label class="bg-color-control">
+                            Background
+                            <input type="color" id="bg-color" value="#ffffff">
                         </label>
-                    </div>
-
-                    <div id="orientation-controls" class="orientation-controls hidden">
-                        <button id="btn-orientation" class="btn-tool w-full">Landscape</button>
-                    </div>
-
-                    <div id="spiral-controls" class="spiral-controls hidden">
-                        <button id="btn-rotate-spiral" class="btn-tool btn-spiral">Rotate Spiral</button>
-                        <button id="btn-flip-spiral" class="btn-tool btn-spiral">Flip H</button>
                     </div>
                 </div>
             </aside>
@@ -126,6 +173,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     
     <!-- Application Logic -->
+    <script src="paints-data.js"></script>
+    <script src="pigment-mix.js"></script>
     <script src="canvas-board.js"></script>
     <script src="app.js"></script>
 </body>
